@@ -10,7 +10,6 @@ function App()
 
     useEffect(() =>
     {
-
         const url = "https://api.github.com/search/users?q="+toSearch+"+in:login";
         fetch(url)
             .then((response) => response.json())
@@ -43,25 +42,24 @@ function App()
 
 function User({ name, image }:{ name: string; image: string })
 {
-    const styleUser =
-        {
+
+
+    const styleImage =
+    {
+        marginRight: "40px",
+        aspectRatio: "1/1",
+        width: "160px",
+        border: "1px black solid"
+    }
+
+    return (
+        <div className="user" style={{
             display: "flex",
             flexDirection: "row",
             justifyContent: "left",
             alignItems: "center",
             paddingBottom: "60px"
-        }
-
-        const styleImage =
-            {
-                marginRight: "40px",
-                aspectRatio: "1/1",
-                width: "160px",
-                border: "1px black solid"
-            }
-
-    return (
-        <div className="user" style={styleUser}>
+        }}>
             <img className="user_image" src={image} style={styleImage} />
             <h2 className="user_name">{name}</h2>
         </div>
